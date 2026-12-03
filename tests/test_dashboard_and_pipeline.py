@@ -68,16 +68,25 @@ def _markdown(app) -> str:
 
 def test_dashboard_shows_part3_conclusion_and_part4_answer(app):
     md = _markdown(app)
-    assert "Key finding" in md and "cd4_t_cell" in md and "CD4⁺ T cells are higher in responders" in md
-    assert "10206.15" in md
-    for n in ("384", "272", "331", "325", "344", "312"):  # Part 4 breakdown counts
-        assert f'class="n">{n}<' in md
+    assert "**cd4_t_cell** differs significantly" in md
+    assert any(m.value == "10206.15" for m in app.metric)
+
+
+def test_dashboard_part4_counts(app):
+    frames = [d.value for d in app.dataframe]
+    by_col = {tuple(f.columns): f for f in frames}
+    proj = by_col[("Project", "Samples")].set_index("Project")["Samples"].to_dict()
+    resp = by_col[("Response", "Subjects")].set_index("Response")["Subjects"].to_dict()
+    sex = by_col[("Sex", "Subjects")].set_index("Sex")["Subjects"].to_dict()
+    assert proj == {"prj1": 384, "prj3": 272}
+    assert resp == {"responder": 331, "non-responder": 325}
+    assert sex == {"male": 344, "female": 312}
 
 
 def test_dashboard_timepoint_filter(app):
     app.radio[0].set_value("Day 0").run()
     assert not app.exception
-    assert "<strong>656</strong>samples" in _markdown(app)
+    assert any(c.value.startswith("656 samples") for c in app.caption)
 
 
 def test_dashboard_part2_filter(app):
@@ -102,4 +111,4 @@ def test_dashboard_builds_db_when_missing(tmp_path, monkeypatch):
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     assert missing.exists()
-    assert "10206.15" in _markdown(at)
+    assert any(m.value == "10206.15" for m in at.metric)

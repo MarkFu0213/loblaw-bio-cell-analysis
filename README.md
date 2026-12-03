@@ -34,9 +34,9 @@ The dashboard has one tab per part:
 
 | Tab | Contents |
 |---|---|
-| Part 2 · Data overview | Per-sample frequency table (`sample, total_count, population, count, percentage`), filterable by project, condition, treatment, sample type, population and sample id. Also a CSV download and a distribution plot. |
-| Part 3 · Responder analysis | Interactive boxplots of responders vs non-responders per population, a time-point selector (all / day 0 / 7 / 14), a statistics table and the written conclusion. |
-| Part 4 · Subset analysis | Baseline melanoma PBMC miraclib samples, broken down by project, response and sex. Also shows the average B-cell answer. |
+| Part 2: Cell frequencies | Per-sample frequency table (`sample, total_count, population, count, percentage`), filterable by project, condition, treatment, sample type, population and sample id, with a CSV download. |
+| Part 3: Responders vs non-responders | Boxplots of responders vs non-responders for each population, a time-point selector (all / day 0 / 7 / 14), the written result and a statistics table. |
+| Part 4: Baseline subset | Baseline melanoma PBMC miraclib samples, broken down by project, response and sex, plus the average B-cell answer. |
 
 ## Repository layout
 
@@ -44,7 +44,7 @@ The dashboard has one tab per part:
 load_data.py          Part 1: schema + loader (run as `python load_data.py`, creates cell_counts.db)
 run_pipeline.py       Runs Parts 1–4 end to end and writes outputs/
 dashboard.py          Streamlit dashboard (reads cell_counts.db; builds it from the CSV if missing)
-.streamlit/config.toml  dashboard theme (fonts, colours)
+.streamlit/config.toml  dashboard theme (light)
 cellcount/
   config.py           paths, population order, colours
   db.py               connection helper

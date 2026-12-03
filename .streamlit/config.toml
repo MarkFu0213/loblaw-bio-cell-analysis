@@ -1,17 +1,6 @@
 [theme]
 base = "light"
-primaryColor = "#0f6e6e"
-backgroundColor = "#f6f7f4"
-secondaryBackgroundColor = "#edf1ee"
-textColor = "#15262b"
-borderColor = "#dde3df"
-baseRadius = "6px"
-font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-headingFont = "'Source Serif 4':https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
-codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
-
-[theme.sidebar]
-backgroundColor = "#eef2ef"
+primaryColor = "#2563eb"
 
 [client]
 toolbarMode = "minimal"
