@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+outputs/
+.DS_Store
+
+# assignment prompt (not part of the solution)
+instructions.md
