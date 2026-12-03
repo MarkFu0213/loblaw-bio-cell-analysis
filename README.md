@@ -37,7 +37,8 @@ The dashboard has one tab per part:
 ```
 load_data.py          Part 1: schema + loader (run as `python load_data.py`, creates cell_counts.db)
 run_pipeline.py       Runs Parts 1–4 end to end and writes outputs/
-dashboard.py          Streamlit dashboard (reads cell_counts.db)
+dashboard.py          Streamlit dashboard (reads cell_counts.db; builds it from the CSV if missing)
+.streamlit/config.toml  dashboard theme (fonts, colours)
 cellcount/
   config.py           paths, population order, colours
   db.py               connection helper

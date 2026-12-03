@@ -62,15 +62,22 @@ def test_dashboard_part2_table_columns(app):
     assert len(df) == 52500
 
 
+def _markdown(app) -> str:
+    return "\n".join(m.value for m in app.markdown)
+
+
 def test_dashboard_shows_part3_conclusion_and_part4_answer(app):
-    assert any("cd4_t_cell" in s.value for s in app.success)
-    assert any(m.value == "10206.15" for m in app.metric)
+    md = _markdown(app)
+    assert "Key finding" in md and "cd4_t_cell" in md and "CD4⁺ T cells are higher in responders" in md
+    assert "10206.15" in md
+    for n in ("384", "272", "331", "325", "344", "312"):  # Part 4 breakdown counts
+        assert f'class="n">{n}<' in md
 
 
 def test_dashboard_timepoint_filter(app):
     app.radio[0].set_value("Day 0").run()
     assert not app.exception
-    assert any("656 samples" in c.value for c in app.caption)
+    assert "<strong>656</strong>samples" in _markdown(app)
 
 
 def test_dashboard_part2_filter(app):
@@ -95,4 +102,4 @@ def test_dashboard_builds_db_when_missing(tmp_path, monkeypatch):
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     assert missing.exists()
-    assert any(m.value == "10206.15" for m in at.metric)
+    assert "10206.15" in _markdown(at)
