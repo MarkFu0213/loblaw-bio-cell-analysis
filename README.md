@@ -16,7 +16,13 @@ Run `make test` to run the test suite (45 tests).
 
 ## Dashboard
 
-`make dashboard` serves the dashboard on port 8501 and prints the exact link to open. It reads the
+**Live dashboard:** https://loblaw-bio-cell-analysis-3hdunvo3eaottsx4ysqsw9.streamlit.app/
+
+This is hosted on Streamlit Community Cloud from this repository. It builds the same SQLite database
+from `cell-count.csv` on startup. If it has been idle, click "Yes, get this app back up!" and wait
+about a minute.
+
+**Run it yourself:** `make dashboard` serves the dashboard on port 8501 and prints the exact link to open. It reads the
 database built by `make pipeline`.
 
 - **GitHub Codespaces:** the dashboard runs inside the codespace, so open the forwarded URL that

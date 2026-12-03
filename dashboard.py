@@ -40,7 +40,7 @@ CSS = """
   --accent:#0f6e6e; --accent-soft:#e2efec; --amber:#9a5f07; --amber-soft:#fbf0dc;
   --mono:'IBM Plex Mono', ui-monospace, monospace; --serif:'Source Serif 4', Georgia, serif;
 }
-.block-container{padding-top:2.2rem; padding-bottom:3rem; max-width:1380px}
+.block-container{padding-top:3.75rem; padding-bottom:3rem; max-width:1380px}
 @keyframes rise{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
 .masthead{position:relative; border-bottom:1px solid var(--rule); padding-bottom:1.15rem; margin-bottom:1.3rem; animation:rise .5s ease both}
 .masthead::after{content:""; position:absolute; left:0; bottom:-1px; width:112px; height:3px; background:var(--accent)}
