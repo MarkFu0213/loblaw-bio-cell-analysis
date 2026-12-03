@@ -12,7 +12,7 @@ make dashboard   # start the dashboard on port 8501
 ```
 
 Codespaces forwards port 8501. Open it from the **Ports** tab, or from the "Open in Browser" pop-up.
-Run `make test` to run the test suite (45 tests).
+Run `make test` to run the test suite (47 tests).
 
 ## Dashboard
 
@@ -140,7 +140,7 @@ Melanoma PBMC samples at baseline (`time_from_treatment_start = 0`) from miracli
 
 ## Tests
 
-`make test` runs 45 tests:
+`make test` runs 47 tests:
 
 - **Part 1 (`test_part1_load_data.py`):**
   - The CSV is rebuilt exactly from the DB.
