@@ -164,3 +164,7 @@ Melanoma PBMC samples at baseline (`time_from_treatment_start = 0`) from miracli
   - The pipeline writes all outputs.
   - The dashboard renders all three tabs with no exceptions, and its filters work (Streamlit `AppTest`).
   - The Makefile targets exist.
+
+## Development notes
+
+I built this project with the help of Claude Code (Anthropic's AI coding assistant). I made the design decisions and reviewed them: the database schema, the choice of statistical tests, how the results are interpreted, and the dashboard layout. I didn't rely on any output without checking it. Every reported number is checked by the test suite against a separate calculation from the raw `cell-count.csv` (see `tests/`). I also ran the full `make setup` → `make pipeline` → `make dashboard` flow on a fresh clone.
